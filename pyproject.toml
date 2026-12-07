@@ -1,0 +1,21 @@
+[project]
+name = "erp-varejo"
+version = "0.1.0"
+description = "Retail ERP modular monolith with a Django REST API"
+readme = "README.md"
+authors = [
+    { name = "Hilario Gouveia", email = "hilario.tantra@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "Django>=5.2,<6.0",
+    "djangorestframework>=3.16,<4.0",
+    "psycopg[binary]>=3.2,<4.0",
+]
+
+[project.scripts]
+erp-varejo = "erp_varejo:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
