@@ -1,0 +1,187 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ERP Varejo · QA Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#20242c;--panel:#292e38;--panel2:#323844;--line:#454c58;--text:#e7e9ec;--muted:#aeb4be;--blue:#8ea8d0;--mint:#91cdb5;--amber:#d6b477;--coral:#e49a8c;--radius:10px;--sans:Inter,"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono","Cascadia Code",Consolas,monospace}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--sans);height:100vh;overflow:hidden}button,input,select,textarea{font:inherit;color:inherit}.material-symbols-outlined{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;font-size:21px;line-height:1;display:inline-flex;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased;font-feature-settings:'liga'}
+    .shell{height:100vh;display:grid;grid-template-columns:68px 238px minmax(440px,1fr);grid-template-rows:58px 1fr;grid-template-areas:"top top top" "dock side main"}.topbar{grid-area:top;display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid var(--line);background:#232730}.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em;font-size:12px}.brand-mark{width:30px;height:30px;border-radius:8px;background:#354257;color:var(--blue);display:grid;place-items:center}.crumb{color:var(--muted);font-size:13px}.spacer{flex:1}.store-chip,.status-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:12px}.store-chip{color:var(--mint);border-color:#405b54}.icon-button,.dock button,.nav-item,.preset{border:0;background:transparent;cursor:pointer}.topbar a{color:var(--blue);text-decoration:none}.dock{grid-area:dock;background:#242831;border-right:1px solid var(--line);display:flex;align-items:center;flex-direction:column;gap:8px;padding:12px 8px}.dock button{width:48px;height:46px;border-radius:8px;color:var(--muted);display:grid;place-items:center;position:relative}.dock button:hover,.dock button.active{background:#354257;color:var(--blue)}.dock button[title]:hover:after{content:attr(title);position:absolute;left:54px;z-index:5;background:#11151b;border:1px solid var(--line);padding:6px 9px;border-radius:5px;white-space:nowrap;font:12px var(--sans)}.dock .bottom{margin-top:auto}.side{grid-area:side;border-right:1px solid var(--line);background:#252a33;padding:18px 14px;overflow-y:auto}.side-label,.eyebrow{font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:700}.workspace{margin:10px 0 22px}.workspace select{width:100%;margin-top:7px;background:var(--panel);border:1px solid var(--line);padding:9px;border-radius:6px}.workspace-note{color:var(--muted);font-size:11px;margin:8px 0 0}.nav-group{margin-top:20px}.nav-item{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:9px 10px;color:var(--muted);border-radius:6px;margin-top:3px}.nav-item:hover,.nav-item.active{background:#323844;color:var(--text)}.nav-item.active{box-shadow:inset 2px 0 var(--mint)}.nav-item .material-symbols-outlined{font-size:19px;color:var(--blue)}.nav-desc{margin:3px 0 0 39px;color:#7f8793;font-size:11px}.main{grid-area:main;overflow:auto;padding:28px clamp(20px,4vw,58px) 50px}.content{max-width:1160px;margin:0 auto}.title-row{display:flex;align-items:flex-start;gap:16px;justify-content:space-between}.eyebrow{color:var(--mint)}h1{font-size:30px;line-height:1.2;letter-spacing:-.04em;margin:7px 0 8px;font-weight:620}p.lead{margin:0;color:var(--muted);max-width:700px}.title-actions{display:flex;gap:9px}.button{border:1px solid var(--line);background:var(--panel2);border-radius:6px;padding:9px 13px;display:inline-flex;gap:8px;align-items:center;text-decoration:none;cursor:pointer}.button:hover{border-color:var(--blue)}.button.primary{background:#354257;border-color:#526b8e;color:var(--text)}.button.run{background:#30483f;border-color:#486c5c;color:var(--mint);font-weight:650}.button:disabled{opacity:.5;cursor:wait}.status-row{margin:22px 0 20px;padding:11px 13px;border:1px solid var(--line);border-radius:7px;background:#252a33;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}.dot{width:7px;height:7px;background:var(--mint);border-radius:50%;display:inline-block}.status-row .sep{color:#5c6471}.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(270px,.9fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.card h2{font-size:14px;margin:0;font-weight:620}.hint{color:var(--muted);font-size:12px;margin:5px 0 0}.form-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;margin:10px 0;align-items:center}.form-row label{font-size:12px;color:var(--muted)}input,select,textarea{background:#20242c;border:1px solid var(--line);border-radius:5px;padding:9px 10px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 2px #8ea8d025}.form-row input,.form-row select{width:100%}.path-input{font-family:var(--mono);font-size:12px}.method-select{font-weight:700;color:var(--mint)}textarea{width:100%;min-height:230px;resize:vertical;font:12px/1.55 var(--mono);tab-size:2}.body-label{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:15px 0 7px}.quick-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.preset{border:1px solid var(--line);border-radius:6px;padding:8px 10px;color:var(--muted);font-size:11px;text-align:left}.preset:hover{border-color:var(--blue);color:var(--text);background:#303641}.preset strong{display:block;color:var(--text);font-size:12px;font-weight:600;margin-bottom:2px}.tips{display:grid;gap:11px}.tip{display:flex;gap:10px;align-items:flex-start;padding-bottom:11px;border-bottom:1px solid #3b414d}.tip:last-child{border:0;padding:0}.tip .material-symbols-outlined{color:var(--blue);font-size:18px}.tip b{display:block;font-size:12px;font-weight:600}.tip span{color:var(--muted);font-size:11px}.response-card{margin-top:16px;min-height:180px}.response-meta{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px}.response-meta .code{font-family:var(--mono);font-weight:700}.response-meta.ok .code{color:var(--mint)}.response-meta.err .code{color:var(--coral)}pre{margin:12px 0 0;background:#20242c;border:1px solid #3b414d;border-radius:6px;padding:13px;min-height:100px;max-height:420px;overflow:auto;color:#d7dce4;font:12px/1.55 var(--mono);white-space:pre-wrap;word-break:break-word}.empty{color:#7f8793;font:12px var(--mono)}.small-link{color:var(--blue);text-decoration:none;font-size:12px}.small-link:hover{text-decoration:underline}.notice{border-left:2px solid var(--amber);padding:9px 11px;background:#3b352a;color:#d9c7a6;border-radius:0 5px 5px 0;font-size:11px;margin-top:14px}.footer{margin-top:22px;color:#777f8b;font-size:11px}.hidden{display:none!important}
+    @media(max-width:900px){.shell{grid-template-columns:58px minmax(0,1fr);grid-template-rows:58px auto 1fr;grid-template-areas:"top top" "dock side" "dock main"}.dock{grid-row:2/4}.side{display:none}.main{padding:22px 16px}.grid{grid-template-columns:1fr}.title-row{flex-direction:column}.title-actions{width:100%}.response-card{margin-top:14px}}
+    @media(max-width:520px){.crumb,.status-chip{display:none}.topbar{padding:0 12px}.main{padding:18px 12px}h1{font-size:25px}.title-actions{flex-wrap:wrap}.form-row{grid-template-columns:1fr;gap:5px}.shell{grid-template-columns:52px minmax(0,1fr)}.dock{padding:10px 3px}.dock button{width:44px}}
+    .demo-banner{margin:16px 0;padding:13px 15px;border:1px solid #806d48;border-left:3px solid var(--amber);border-radius:7px;background:#3b352a;color:#e9d6b2;display:flex;gap:11px;align-items:center}.demo-banner .material-symbols-outlined{color:var(--amber)}.demo-banner b{display:block;font-size:12px;letter-spacing:.04em}.demo-banner span{font-size:11px;color:#d1c1a2}
+  </style>
+</head>
+<body>
+  {% csrf_token %}
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark material-symbols-outlined">storefront</span><span>ERP VAREJO</span></div>
+      <span class="crumb">/</span><span class="crumb">Workspace QA</span><span class="spacer"></span>
+      <span class="store-chip"><span class="material-symbols-outlined">location_on</span><span id="active-store-label">Carregando loja…</span></span>
+      <span class="status-chip"><span class="dot"></span> Sessão autenticada</span>
+      <a href="/api/v1/" title="Abrir API REST" class="icon-button"><span class="material-symbols-outlined">api</span></a>
+    </header>
+    <nav class="dock" aria-label="Navegação principal">
+      <button class="active" title="QA Studio" aria-label="QA Studio"><span class="material-symbols-outlined">fact_check</span></button>
+      <button title="Vendas" aria-label="Vendas" data-preset="sales"><span class="material-symbols-outlined">point_of_sale</span></button>
+      <button title="Estoque" aria-label="Estoque" data-preset="inventory"><span class="material-symbols-outlined">inventory_2</span></button>
+      <button title="Financeiro" aria-label="Financeiro" data-preset="payments"><span class="material-symbols-outlined">payments</span></button>
+      <button title="Fiscal" aria-label="Fiscal" data-preset="fiscal"><span class="material-symbols-outlined">receipt_long</span></button>
+      <button class="bottom" title="Administração" aria-label="Administração" onclick="location.href='/admin/'"><span class="material-symbols-outlined">settings</span></button>
+    </nav>
+    <aside class="side">
+      <div class="workspace">
+        <div class="side-label">WORKSPACE / LOJA ATIVA</div>
+        <select id="store-select" aria-label="Selecionar loja" disabled><option>Carregando lojas…</option></select>
+        <p class="workspace-note">O acesso aos dados é validado pelo seu perfil no servidor.</p>
+      </div>
+      <div class="side-label">ÁREAS DO ERP</div>
+      <div class="nav-group">
+        <button class="nav-item active" data-preset="products"><span class="material-symbols-outlined">science</span> Console de QA</button>
+        <button class="nav-item" data-preset="products"><span class="material-symbols-outlined">sell</span> Catálogo</button>
+        <button class="nav-item" data-preset="sales"><span class="material-symbols-outlined">point_of_sale</span> Vendas</button>
+        <button class="nav-item" data-preset="inventory"><span class="material-symbols-outlined">inventory_2</span> Estoque</button>
+        <button class="nav-item" data-preset="finance"><span class="material-symbols-outlined">account_balance_wallet</span> Financeiro</button>
+        <button class="nav-item" data-preset="fiscal"><span class="material-symbols-outlined">receipt_long</span> Fiscal</button>
+      </div>
+      <div class="nav-group">
+        <div class="side-label">LINKS RÁPIDOS</div>
+        <a class="nav-item" href="/api/v1/" style="text-decoration:none"><span class="material-symbols-outlined">api</span> API navegável</a>
+        <a class="nav-item" href="/admin/" style="text-decoration:none"><span class="material-symbols-outlined">admin_panel_settings</span> Django Admin</a>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="content">
+        <div class="title-row">
+          <div><div class="eyebrow">QUALITY ASSURANCE · ERP CORE</div><h1>QA Studio</h1><p class="lead">Explore os endpoints e valide os fluxos do ERP dentro do contexto da loja selecionada.</p></div>
+          <div class="title-actions"><a class="button" href="/api-auth/login/"><span class="material-symbols-outlined">manage_accounts</span> Conta</a><a class="button primary" href="/api/v1/"><span class="material-symbols-outlined">open_in_new</span> API navegável</a></div>
+        </div>
+        <div class="status-row"><span class="dot"></span><span id="api-status">Console pronta para chamadas autenticadas</span><span class="sep">·</span><span id="context-status">Workspace: carregando</span><span class="spacer"></span><span id="request-count">0 chamadas</span></div>
+        <div id="demo-banner" class="demo-banner hidden" role="status"><span class="material-symbols-outlined">science</span><div><b>MODO DEMONSTRAÇÃO · DADOS ISOLADOS</b><span>Vendas, estoque e cadastros deste workspace são de exemplo. Mercado Pago real está bloqueado; a preparação fiscal permanece em homologação.</span></div></div>
+        <div class="grid">
+          <section class="card" aria-labelledby="request-title">
+            <div class="card-head"><div><h2 id="request-title">Construtor de requisições</h2><p class="hint">Usa sua sessão Django atual e protege chamadas POST com CSRF.</p></div><span class="material-symbols-outlined" style="color:var(--blue)">terminal</span></div>
+            <div class="form-row"><label for="method">Método</label><select id="method" class="method-select"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select></div>
+            <div class="form-row"><label for="path">Caminho da API</label><input id="path" class="path-input" value="/api/v1/products/" spellcheck="false"></div>
+            <div class="body-label"><label for="body">Corpo JSON</label><span>POST / PUT / PATCH</span></div>
+            <textarea id="body" spellcheck="false" aria-label="Corpo JSON">{}</textarea>
+            <div class="quick-actions"><button class="button run" id="send"><span class="material-symbols-outlined">play_arrow</span> Enviar requisição</button><button class="button" id="clear"><span class="material-symbols-outlined">backspace</span> Limpar resposta</button></div>
+            <div class="notice">As operações alteram os dados do banco. Use registros próprios de QA. O seletor identifica o contexto da loja; a autorização efetiva continua no backend.</div>
+          </section>
+          <section class="card">
+            <div class="card-head"><div><h2>Atalhos de fluxo</h2><p class="hint">Selecione uma rota para preencher o construtor.</p></div><span class="material-symbols-outlined" style="color:var(--blue)">bolt</span></div>
+            <div class="quick-actions" style="margin-top:0">
+              <button class="preset" data-preset="products"><strong>Listar produtos</strong>GET · /products/</button>
+              <button class="preset" data-preset="customers"><strong>Listar clientes</strong>GET · /customers/</button>
+              <button class="preset" data-preset="sales"><strong>Listar vendas</strong>GET · /sales/</button>
+              <button class="preset" data-preset="inventory"><strong>Saldos de estoque</strong>GET · /inventory/balances/</button>
+              <button class="preset" data-preset="finance"><strong>Recebíveis</strong>GET · /finance/receivables/</button>
+              <button class="preset" data-preset="payables"><strong>Contas a pagar</strong>GET · /finance/payables/</button>
+              <button class="preset" data-preset="purchases"><strong>Pedidos de compra</strong>GET · /purchases/</button>
+              <button class="preset" data-preset="payments" data-gateway-action><strong>Tentativas Mercado Pago</strong>GET · /finance/mercadopago-attempts/</button>
+              <button class="preset" data-preset="fiscal"><strong>Documentos fiscais</strong>GET · /fiscal/documents/</button>
+              <button class="preset" data-preset="fiscal-readiness"><strong>Prontidão NFC-e</strong>GET · /fiscal/documents/readiness/</button>
+              <button class="preset" data-preset="fiscal-issuers"><strong>Emitentes fiscais</strong>GET · /fiscal/issuers/</button>
+              <button class="preset" data-preset="fiscal-config"><strong>Config. homologação</strong>GET · /fiscal/nfce-configs/</button>
+              <button class="preset" data-preset="fiscal-product-data"><strong>Dados fiscais produto</strong>GET · /fiscal/product-data/</button>
+              <button class="preset" data-preset="fiscal-tax-rules"><strong>Regras tributárias</strong>GET · /fiscal/tax-rules/</button>
+              <button class="preset" data-preset="fiscal-payments"><strong>Mapeamento tPag</strong>GET · /fiscal/payment-mappings/</button>
+              <button class="preset" data-preset="checkout"><strong>Checkout de venda</strong>POST · /sales/checkout/</button>
+              <button class="preset" data-preset="orders"><strong>Pedidos de canal</strong>GET · /orders/</button>
+              <button class="preset" data-preset="create-order-pickup"><strong>Novo pedido · retirada</strong>POST · /orders/</button>
+              <button class="preset" data-preset="create-order-delivery"><strong>Novo pedido · entrega</strong>POST · /orders/</button>
+              <button class="preset" data-preset="reserve-order"><strong>Reservar estoque</strong>POST · /orders/{id}/reserve/</button>
+              <button class="preset" data-preset="prepare-order"><strong>Iniciar separação</strong>POST · /orders/{id}/prepare/</button>
+              <button class="preset" data-preset="fulfill-order"><strong>Pronto / saiu para entrega</strong>POST · /orders/{id}/fulfill/</button>
+              <button class="preset" data-preset="pay-order"><strong>Simular pagamento confirmado</strong>POST · /orders/{id}/record-payment/</button>
+              <button class="preset" data-preset="complete-order"><strong>Concluir pedido</strong>POST · /orders/{id}/complete/</button>
+              <button class="preset" data-preset="cancel-order"><strong>Cancelar pedido</strong>POST · /orders/{id}/cancel/</button>
+              <button class="preset" data-preset="purchase"><strong>Criar pedido de compra</strong>POST · /purchases/</button>
+              <button class="preset" data-preset="return"><strong>Devolução parcial</strong>POST · /sales/{id}/returns/</button>
+              <button class="preset" data-preset="invalid_stock"><strong>Validar estoque insuficiente</strong>POST · esperado 400</button>
+              <button class="preset" data-preset="overreturn"><strong>Validar excesso devolvido</strong>POST · esperado 400</button>
+              <button class="preset" data-preset="reconcile" data-gateway-action><strong>Conciliar pagamento</strong>POST · /finance/mercadopago-attempts/{id}/reconcile/</button>
+              <button class="preset" data-preset="refund" data-gateway-action><strong>Processar reembolso</strong>POST · /sales/{sale_id}/refunds/{refund_id}/process/</button>
+            </div>
+            <div class="notice" style="border-color:var(--blue);background:#2c3543;color:#c7d4e7">Para fluxos com IDs, substitua <code>{id}</code> pelos identificadores retornados pela API.</div>
+          </section>
+        </div>
+        <section class="card response-card">
+          <div class="card-head"><div><h2>Resposta</h2><p class="hint">Status HTTP, tempo de execução e payload retornado.</p></div><div id="response-meta" class="response-meta"><span class="code">—</span><span id="duration"></span></div></div>
+          <pre id="response"><span class="empty">A resposta da próxima requisição aparecerá aqui.</span></pre>
+        </section>
+        <div class="footer">ERP Varejo · QA Studio · API v1 <span id="user-context"></span></div>
+      </div>
+    </main>
+  </div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const requestCountKey = 'erp.qa.requestCount';
+    let requestCount = Number(sessionStorage.getItem(requestCountKey) || 0);
+    const presets = {
+      products: ['GET','/api/v1/products/','{}'], customers: ['GET','/api/v1/customers/','{}'],
+      sales: ['GET','/api/v1/sales/','{}'], inventory: ['GET','/api/v1/inventory/balances/','{}'],
+      orders: ['GET','/api/v1/orders/','{}'],
+      finance: ['GET','/api/v1/finance/receivables/','{}'], payables: ['GET','/api/v1/finance/payables/','{}'],
+      purchases: ['GET','/api/v1/purchases/','{}'], payments: ['GET','/api/v1/finance/mercadopago-attempts/','{}'],
+      fiscal: ['GET','/api/v1/fiscal/documents/','{}'],
+      'fiscal-readiness': ['GET','/api/v1/fiscal/documents/readiness/','{}'],
+      'fiscal-issuers': ['GET','/api/v1/fiscal/issuers/','{}'],
+      'fiscal-config': ['GET','/api/v1/fiscal/nfce-configs/','{}'],
+      'fiscal-product-data': ['GET','/api/v1/fiscal/product-data/','{}'],
+      'fiscal-tax-rules': ['GET','/api/v1/fiscal/tax-rules/','{}'],
+      'fiscal-payments': ['GET','/api/v1/fiscal/payment-mappings/','{}'],
+      checkout: ['POST','/api/v1/sales/checkout/', JSON.stringify({reference:'QA-'+Date.now(),store_id:'__STORE__',items:[{product_id:1,quantity:'1.000',discount:'0.00'}],payments:[{method:'CASH',amount:'0.01'}]},null,2)],
+      'create-order-pickup': ['POST','/api/v1/orders/', '{}'],
+      'create-order-delivery': ['POST','/api/v1/orders/', '{}'],
+      'reserve-order': ['POST','/api/v1/orders/{order_id}/reserve/','{}'],
+      'prepare-order': ['POST','/api/v1/orders/{order_id}/prepare/','{}'],
+      'fulfill-order': ['POST','/api/v1/orders/{order_id}/fulfill/','{}'],
+      'pay-order': ['POST','/api/v1/orders/{order_id}/record-payment/', JSON.stringify({status:'PAID',method:'PIX'},null,2)],
+      'complete-order': ['POST','/api/v1/orders/{order_id}/complete/','{}'],
+      'cancel-order': ['POST','/api/v1/orders/{order_id}/cancel/', JSON.stringify({reason:'Cancelamento de validação QA'},null,2)],
+      purchase: ['POST','/api/v1/purchases/','{}'], invalid_stock: ['POST','/api/v1/sales/checkout/','{}'],
+      overreturn: ['POST','/api/v1/sales/{sale_id}/returns/','{}'],
+      return: ['POST','/api/v1/sales/{sale_id}/returns/', JSON.stringify({reason:'Devolução parcial para validação QA',items:[{sale_item_id:1,quantity:'1.000'}]},null,2)],
+      reconcile: ['POST','/api/v1/finance/mercadopago-attempts/{attempt_id}/reconcile/','{}'],
+      refund: ['POST','/api/v1/sales/{sale_id}/refunds/{refund_id}/process/','{}']
+    };
+    function showCount(){ $('request-count').textContent = `${requestCount} ${requestCount===1?'chamada':'chamadas'}`; }
+    showCount();
+    function getCookie(name){const match=document.cookie.split(';').map(v=>v.trim()).find(v=>v.startsWith(name+'='));return match?decodeURIComponent(match.slice(name.length+1)):'';}
+    async function setPreset(key){const p=presets[key];if(!p)return;$('method').value=p[0];$('path').value=p[1];$('body').value=p[2].replace('__STORE__',$('store-select').value||'1');const headers={};if($('store-select').value)headers['X-ERP-Store-ID']=$('store-select').value;const get=async path=>{const r=await fetch(path,{credentials:'same-origin',headers});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};const rows=async path=>{const d=await get(path);return Array.isArray(d)?d:(d.results||[])};try{if(['checkout','purchase','invalid_stock','create-order-pickup','create-order-delivery'].includes(key)){const products=await rows('/api/v1/products/');if(!products.length)throw Error('Nenhum produto no catálogo ativo.');const product=products[0];if(key==='checkout')$('body').value=JSON.stringify({reference:'QA-'+Date.now(),store_id:Number($('store-select').value),items:[{product_id:product.id,quantity:'1.000',discount:'0.00'}],payments:[{method:'CASH',amount:Number(product.sale_price).toFixed(2)}]},null,2);if(key==='invalid_stock')$('body').value=JSON.stringify({reference:'QA-SEM-ESTOQUE-'+Date.now(),store_id:Number($('store-select').value),items:[{product_id:product.id,quantity:'999999.000',discount:'0.00'}],payments:[{method:'CASH',amount:'1.00'}]},null,2);if(key==='purchase'){const suppliers=await rows('/api/v1/suppliers/');if(!suppliers.length)throw Error('Nenhum fornecedor neste workspace.');const due=new Date();due.setDate(due.getDate()+14);$('body').value=JSON.stringify({reference:'QA-COMPRA-'+Date.now(),supplier_id:suppliers[0].id,store_id:Number($('store-select').value),due_date:due.toISOString().slice(0,10),items:[{product_id:product.id,quantity:'5.000',unit_cost:Number(product.cost_price).toFixed(2)}]},null,2);}if(key==='create-order-pickup'||key==='create-order-delivery'){$('body').value=JSON.stringify({store_id:Number($('store-select').value),channel:'ECOMMERCE',external_reference:'QA-OMNI-'+Date.now(),fulfillment:key==='create-order-pickup'?'PICKUP':'DELIVERY',...(key==='create-order-delivery'?{delivery_address:{street:'Rua de Teste',number:'100',city:'Florianópolis',state:'SC',postal_code:'88000-000'}}:{}),items:[{product_id:product.id,quantity:'1.000',discount:'0.00'}]},null,2);}}if(key==='overreturn'){const sales=await rows('/api/v1/sales/');const sale=sales.find(s=>s.reference==='DEMO-PARTIAL-RETURN-001');if(!sale)throw Error('Cenário DEMO-PARTIAL-RETURN-001 não encontrado. Rode seed_demo_workspace.');const detail=await get(`/api/v1/sales/${sale.id}/`);const products=await rows('/api/v1/products/');const coffee=products.find(x=>x.sku==='DEMO-CAFE-001');const item=detail.items.find(x=>x.product===coffee?.id);if(!item)throw Error('Item base da devolução parcial não encontrado.');$('path').value=`/api/v1/sales/${sale.id}/returns/`;$('body').value=JSON.stringify({reason:'QA negativo: quantidade acima do saldo devolvível',items:[{sale_item_id:item.id,quantity:String(item.quantity)}]},null,2);}}catch(e){$('body').value='{}';renderError(e.message);}}
+    document.querySelectorAll('[data-preset]').forEach(el=>el.addEventListener('click',()=>setPreset(el.dataset.preset)));
+    function applyDemoMode(isDemo){$('demo-banner').classList.toggle('hidden',!isDemo);document.querySelectorAll('[data-gateway-action]').forEach(el=>el.classList.toggle('hidden',isDemo));}
+    $('store-select').addEventListener('change',()=>{const s=$('store-select');localStorage.setItem('erp.qa.storeId',s.value);$('active-store-label').textContent=s.selectedOptions[0]?.textContent||'Loja não selecionada';$('context-status').textContent=`Workspace: ${s.selectedOptions[0]?.dataset.workspace||'—'} · Loja: ${$('active-store-label').textContent}`;const selected=s.selectedOptions[0];applyDemoMode(selected?.dataset.demo==='true');if($('body').value.includes('__STORE__'))$('body').value=$('body').value.replace('__STORE__',s.value);});
+    async function loadStores(){
+      try{const r=await fetch('/api/v1/stores/',{credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();const rows=Array.isArray(data)?data:(data.results||[]);const sel=$('store-select');sel.innerHTML='';
+        rows.forEach(store=>{const o=document.createElement('option');o.value=store.id;o.textContent=`${store.code||store.id} · ${store.name}${store.is_demo?' · DEMO':''}`;o.dataset.demo=String(Boolean(store.is_demo));o.dataset.workspace=store.workspace_name||'';sel.appendChild(o)});
+        const saved=localStorage.getItem('erp.qa.storeId');if(saved&&rows.some(s=>String(s.id)===saved))sel.value=saved;sel.disabled=rows.length===0;
+        const selected=rows.find(s=>String(s.id)===sel.value);const label=rows.length?(sel.selectedOptions[0]?.textContent||'Loja selecionada'):'Sem lojas acessíveis';$('active-store-label').textContent=label;$('context-status').textContent=`Workspace: ${selected?.workspace_name||'—'} · Loja: ${label}`;applyDemoMode(Boolean(selected?.is_demo));
+      }catch(e){$('store-select').innerHTML='<option>Sem acesso às lojas</option>'; $('active-store-label').textContent='Acesso às lojas indisponível';$('context-status').textContent='Workspace não carregado';}
+    }
+    loadStores();
+    $('send').addEventListener('click',async()=>{
+      const method=$('method').value;let path=$('path').value.trim();if(!path.startsWith('/'))path='/'+path;
+      if(!path.startsWith('/api/v1/')){renderError('Use caminhos iniciados por /api/v1/.');return;}
+      const options={method,credentials:'same-origin',headers:{'Accept':'application/json'}};
+      const activeStore=$('store-select').value;
+      if(activeStore) options.headers['X-ERP-Store-ID']=activeStore;
+      if(['POST','PUT','PATCH','DELETE'].includes(method)){options.headers['X-CSRFToken']=getCookie('csrftoken');options.headers['Content-Type']='application/json';if(method!=='DELETE'){try{JSON.parse($('body').value||'{}')}catch(e){renderError('JSON inválido: '+e.message);return;}options.body=$('body').value||'{}';}}
+      $('send').disabled=true;$('api-status').textContent='Enviando requisição…';const start=performance.now();
+      try{const response=await fetch(path,options);const duration=Math.round(performance.now()-start);const text=await response.text();let payload=text;try{payload=JSON.stringify(JSON.parse(text),null,2)}catch(e){}
+        $('response').textContent=payload||'(resposta sem conteúdo)';const requestId=response.headers.get('X-Request-ID');$('duration').textContent=`${duration} ms${requestId?' · ID '+requestId:''}`;$('response-meta').className='response-meta '+(response.ok?'ok':'err');$('response-meta').querySelector('.code').textContent=`${response.status} ${response.statusText}`;$('api-status').textContent=response.ok?'Requisição concluída':'A API retornou um erro';
+      }catch(e){renderError('Não foi possível conectar à API: '+e.message);$('api-status').textContent='Falha de conexão';}
+      finally{$('send').disabled=false;requestCount++;sessionStorage.setItem(requestCountKey,String(requestCount));showCount();}
+    });
+    function renderError(message){$('response').textContent=message;$('response-meta').className='response-meta err';$('response-meta').querySelector('.code').textContent='ERRO';$('duration').textContent='';}
+    $('clear').addEventListener('click',()=>{$('response').innerHTML='<span class="empty">A resposta da próxima requisição aparecerá aqui.</span>';$('response-meta').className='response-meta';$('response-meta').querySelector('.code').textContent='—';$('duration').textContent='';});
+  </script>
+</body>
+</html>
